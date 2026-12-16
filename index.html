@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jurnal">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Jurnal Trading</title>
+<style>
+:root{--bg:#f1f4f9;--card:#fff;--tx:#111827;--mut:#6b7280;--bd:#e3e8f0;--pri:#0891b2;--onp:#fff;--g:#059669;--r:#dc2626;--y:#b45309;--in:#eef2f7;--glow:rgba(8,145,178,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#121826;--tx:#e6eaf2;--mut:#8b95a7;--bd:#222c42;--pri:#22d3ee;--onp:#041b21;--g:#34d399;--r:#f87171;--y:#fbbf24;--in:#1a2236;--glow:rgba(34,211,238,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#121826;--tx:#e6eaf2;--mut:#8b95a7;--bd:#222c42;--pri:#22d3ee;--onp:#041b21;--g:#34d399;--r:#f87171;--y:#fbbf24;--in:#1a2236;--glow:rgba(34,211,238,.12);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 420px at 85% -8%,var(--glow),transparent 62%);pointer-events:none}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:16px 14px 92px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:20px;margin:0;letter-spacing:.02em}h1 b{color:var(--pri)}
+h2{font-size:11px;margin:18px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.09em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;align-items:start}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.k b{display:block;font-size:18px;line-height:1.3}.k span{font-size:11px;color:var(--mut)}
+.g{color:var(--g)}.r{color:var(--r)}.y{color:var(--y)}.mut{color:var(--mut);font-size:12px}
+.bar{height:9px;border-radius:6px;background:var(--in);overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%}
+.msg{padding:10px 12px;border-radius:12px;font-weight:600;margin-top:6px}
+.ok{background:rgba(5,150,105,.14);color:var(--g)}.bad{background:rgba(220,38,38,.14);color:var(--r)}.warn{background:rgba(180,83,9,.16);color:var(--y)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font:inherit;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button i{font-style:normal;font-size:18px;line-height:1}nav button.on{color:var(--pri)}
+@media (min-width:860px){nav{top:0;right:auto;width:200px;flex-direction:column;justify-content:flex-start;gap:4px;padding:24px 12px;border-top:0;border-right:1px solid var(--bd)}nav button{flex:none;flex-direction:row;gap:10px;font-size:14px;padding:11px 14px;border-radius:12px}nav button.on{background:var(--in)}.wrap{margin-left:200px;max-width:none;padding:22px 34px 40px}.wrap>*{max-width:1080px}.fcard{max-width:620px}.dc{min-height:84px!important;padding:8px 10px!important}.dp{font-size:15px!important}.dt{font-size:10px!important}}
+label{display:block;font-size:11px;color:var(--mut);margin:8px 0 2px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--in);color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:700;background:var(--pri);color:var(--onp);width:100%;margin-top:10px;cursor:pointer}
+.btn.s{background:var(--in);color:var(--tx)}.btn.d{background:var(--r);color:#fff}
+.ic{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
+.t{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}.t:last-child{border:0}
+.pill{font-size:10px;padding:2px 8px;border-radius:99px;background:var(--in);margin-left:6px}
+.sync{font-size:11px;color:var(--mut)}#accbar{margin:10px 0}#accbar select{max-width:340px}
+.pr{display:grid;grid-template-columns:2fr 2fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}.pr2{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}
+.cn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}.cn b{font-size:16px}
+.cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cw span{text-align:center;font-size:10px;color:var(--mut);font-weight:700;padding:4px 0}
+.dc{min-height:58px;border-radius:12px;background:var(--in);border:1px solid transparent;padding:5px 6px;display:flex;flex-direction:column;gap:1px;cursor:pointer;transition:transform .12s,border-color .12s;min-width:0;overflow:hidden}
+.dc:hover{transform:translateY(-2px);border-color:var(--pri)}.dc.e{background:none;cursor:default}.dc.e:hover{transform:none;border-color:transparent}
+.dc.td{border-color:var(--pri)}.dc.sel{outline:2px solid var(--pri)}
+.dn{font-size:11px;color:var(--mut);font-weight:700}.dp{font-size:clamp(10px,2.4vw,15px);line-height:1.2}.dt{font-size:9px;color:var(--mut)}
+.wk{display:flex;flex-wrap:wrap;gap:8px}.wk span{background:var(--in);border-radius:99px;padding:5px 12px;font-size:12px}
+#app>*{animation:fi .25s ease both}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.top .ic{white-space:nowrap}.lg{max-width:380px;margin:60px auto}.hint{font-size:12px;color:var(--mut);margin-top:8px}
+</style></head><body>
+<div class="wrap"><div class="top"><div><h1>Jurnal <b>Trading</b></h1><div class="sync">Database: Google Sheets</div></div><button class="ic" id="thm" title="Ganti tema">Otomatis</button></div><div id="accbar"></div>
+<div id="app"></div></div>
+<nav><button data-tab="home" class="on"><i>&#9703;</i>Ringkas</button><button data-tab="cal"><i>&#9638;</i>Kalender</button><button data-tab="log"><i>&#8801;</i>Jurnal</button><button data-tab="mon"><i>&#9636;</i>Bulanan</button><button data-tab="set"><i>&#9881;</i>Atur</button></nav>
+<script>
+var API="",TK="",ACC="",DB=null,tab="home",CM=null,CD=null,TH="auto",FM=false,ARM="",MSG="",LOAD=true;
+var MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var MUL={XAUUSD:[100,0],XAUUSDc:[100,0],EURUSD:[1e5,0],EURUSDc:[1e5,0],GBPUSD:[1e5,0],GBPUSDc:[1e5,0],AUDUSD:[1e5,0],AUDUSDc:[1e5,0],USDJPY:[1e5,1],USDJPYc:[1e5,1]};
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function f2(n){return(n<0?"-":"")+Math.abs(n).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function p2(n){return(n<10?"0":"")+n}
+function today(){var o=(DB&&DB.set&&+DB.set.off)||0,d=new Date(Date.now()+o*36e5);return d.getUTCFullYear()+"-"+p2(d.getUTCMonth()+1)+"-"+p2(d.getUTCDate())}
+function cl(v){return v>0?"g":v<0?"r":""}
+function run(fn,args){return fetch(API,{method:"POST",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:fn,args:args})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);return j.data})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){}return ""}
+function pf(){var p=(DB&&DB.set)||{};return{tgt:p.tgt||2,loss:p.loss||3,maxT:p.maxT||3,off:+p.off||0}}
+function rkf(t){var m=MUL[t.pair];if(!m||!t.sl||!t.lot||!t.entry)return null;return t.lot*m[0]*Math.abs(t.entry-t.sl)/(m[1]?t.sl:1)}
+function derive(){var M=DB.modal,cum=0,peak=M,dd=0,eq=[M],w=0,l=0,be=0,gp=0,gl=0,P=pf();
+ var tr=DB.rows.map(function(r){var cl_=r.status==="Closed",pa=r.status==="Parsial",tm=cl_?(r.close||r.open):r.open;return{id:r.id,d:(tm||"").slice(0,10),tm:tm||"",pair:r.pair,dir:r.dir,lot:r.lot,entry:r.entry,sl:r.sl,tp:r.tp,exit:r.exit,pl:cl_?r.net:0,pn:pa?r.net:0,st:cl_?(r.net>0?"Win":r.net<0?"Loss":"BE"):(pa?"Parsial":"Terbuka"),note:r.note}}).sort(function(a,b){return a.tm<b.tm?-1:a.tm>b.tm?1:0});
+ tr.forEach(function(t){t.before=M+cum;t.lm=t.before*P.loss/100/P.maxT;t.rk=rkf(t);cum+=t.pl;t.after=M+cum;if(t.st==="Win"||t.st==="Loss"||t.st==="BE"){eq.push(t.after);peak=Math.max(peak,t.after);dd=Math.min(dd,peak?(t.after-peak)/peak:0);if(t.st==="Win"){w++;gp+=t.pl}else if(t.st==="Loss"){l++;gl+=-t.pl}else be++}});
+ var td=today(),prior=tr.filter(function(t){return t.d<td}).reduce(function(a,t){return a+t.pl},0),start=M+prior,tt=tr.filter(function(t){return t.d===td}),tp=tt.reduce(function(a,t){return a+t.pl},0);
+ return{par:tr.reduce(function(a,t){return a+(t.pn||0)},0),nopen:tr.filter(function(t){return t.st==="Terbuka"}).length,tr:tr,n:w+l+be,w:w,l:l,be:be,pl:cum,saldo:M+cum,pf:gl?gp/gl:0,ex:(w+l+be)?cum/(w+l+be):0,dd:dd,eq:eq,start:start,tc:DB.rows.filter(function(r){return(r.open||"").slice(0,10)===td}).length,tp:tp,tgt:start*P.tgt/100,lim:start*P.loss/100,P:P,perFix:start*P.loss/100/P.maxT,rem:Math.max(start*P.loss/100-Math.max(0,-tp),0),bad:tr.filter(function(t){return t.rk!=null&&t.rk>t.lm*1.001}).length}}
+function mstats(){var D=derive(),M={};D.tr.forEach(function(t){if(t.st==="Terbuka"||t.st==="Parsial")return;var k=t.d.slice(0,7),m=M[k]=M[k]||{k:k,n:0,w:0,l:0,gp:0,gl:0,net:0,sa:t.before,pk:t.before,dd:0,bt:-1e12,wt:1e12,se:0};m.net+=t.pl;m.se=t.after;if(t.pl>0)m.gp+=t.pl;else if(t.pl<0)m.gl+=t.pl;if(t.st==="Win")m.w++;else if(t.st==="Loss")m.l++;m.n++;m.pk=Math.max(m.pk,t.after);m.dd=Math.min(m.dd,m.pk?(t.after-m.pk)/m.pk:0);m.bt=Math.max(m.bt,t.pl);m.wt=Math.min(m.wt,t.pl)});return M}
+function line(v,b){if(v.length<2)return'<div class="mut">Belum cukup data (butuh 1 trade selesai)</div>';var W=320,H=120,p=6,mn=Math.min.apply(0,v.concat(b)),mx=Math.max.apply(0,v.concat(b)),r=mx-mn||1,x=function(i){return p+i*(W-2*p)/(v.length-1)},y=function(a){return H-p-(a-mn)/r*(H-2*p)};
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="100%"><line x1="'+p+'" x2="'+(W-p)+'" y1="'+y(b)+'" y2="'+y(b)+'" stroke="currentColor" opacity=".35" stroke-dasharray="4 3"/><polyline fill="none" stroke="var(--pri)" stroke-width="2.5" points="'+v.map(function(a,i){return x(i).toFixed(1)+","+y(a).toFixed(1)}).join(" ")+'"/></svg>'}
+function bars(v){if(!v.length)return'<div class="mut">Belum ada trade selesai</div>';var W=320,H=120,p=6,m=Math.max.apply(0,v.map(Math.abs).concat(1)),bw=(W-2*p)/v.length,z=H/2;
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="100%"><line x1="0" x2="'+W+'" y1="'+z+'" y2="'+z+'" stroke="currentColor" opacity=".3"/>'+v.map(function(a,i){var h=Math.abs(a)/m*(z-p);return'<rect x="'+(p+i*bw+bw*.15).toFixed(1)+'" y="'+(a>=0?z-h:z).toFixed(1)+'" width="'+(bw*.7).toFixed(1)+'" height="'+Math.max(h,1).toFixed(1)+'" style="fill:var(--'+(a>=0?"g":"r")+')"/>'}).join("")+'</svg>'}
+function home(){var D=derive(),s=D.P,pct=D.tgt?Math.max(0,Math.min(1,D.tp/D.tgt)):0,lp=D.lim?Math.max(0,Math.min(1,-D.tp/D.lim)):0,msg,c;
+ if(D.tgt>0&&D.tp>=D.tgt){msg="Target harian tercapai. Berhenti trading hari ini.";c="ok"}else if(D.lim>0&&-D.tp>=D.lim){msg="Batas rugi harian tercapai. Berhenti trading hari ini.";c="bad"}else if(D.tc>=s.maxT){msg="Batas jumlah trade hari ini tercapai. Berhenti.";c="warn"}else{msg="Masih dalam batas. Sisa "+(s.maxT-D.tc)+" trade hari ini.";c="ok"}
+ return plan(D)+'<h2>Target hari ini (saldo awal hari '+f2(D.start)+' USC)</h2><div class="card"><div class="row"><div><span class="mut">Target profit ('+s.tgt+'%)</span><br><b class="g">+'+f2(D.tgt)+' USC</b></div><div><span class="mut">Batas rugi ('+s.loss+'%)</span><br><b class="r">-'+f2(D.lim)+' USC</b></div></div><div class="mut" style="margin-top:8px">Hasil hari ini: <b class="'+cl(D.tp)+'">'+f2(D.tp)+' USC</b> ('+D.tc+'/'+s.maxT+' trade)</div><div class="bar"><i style="width:'+pct*100+'%;background:var(--g)"></i></div><div class="bar"><i style="width:'+lp*100+'%;background:var(--r)"></i></div><div class="msg '+c+'">'+esc(msg)+'</div></div>'+
+ lotCard(D)+'<h2>Ringkasan akun</h2><div class="grid"><div class="k"><b>'+f2(D.saldo)+'</b><span>Saldo (USC)</span></div><div class="k"><b class="'+cl(D.pl)+'">'+f2(D.pl)+'</b><span>Total P/L</span></div><div class="k"><b>'+(DB.modal?f2(D.pl/DB.modal*100):"0,00")+'%</b><span>Return</span></div><div class="k"><b>'+(D.w+D.l?f2(D.w/(D.w+D.l)*100):"0,00")+'%</b><span>Win rate</span></div><div class="k"><b>'+f2(D.pf)+'</b><span>Profit factor</span></div><div class="k"><b class="'+cl(D.ex)+'">'+f2(D.ex)+'</b><span>Expectancy</span></div><div class="k"><b>'+D.n+'</b><span>Trade selesai</span></div><div class="k"><b class="r">'+f2(D.dd*100)+'%</b><span>Drawdown maks.</span></div><div class="k"><b>'+D.w+' / '+D.l+'</b><span>Win / Loss</span></div></div>'+
+ '<div class="cols"><div><h2>Kurva modal per trade</h2><div class="card">'+line(D.eq,DB.modal)+'</div></div><div><h2>Profit &amp; loss per trade (30 terakhir)</h2><div class="card">'+bars(D.tr.filter(function(t){return t.st==="Win"||t.st==="Loss"||t.st==="BE"}).slice(-30).map(function(t){return t.pl}))+'</div></div></div>'}
+var CL={};
+function lotCard(D){var P=D.P,eff=Math.min(D.perFix,D.rem),used=Math.max(0,-D.tp);
+ return'<h2>Batas rugi per trade &amp; lot</h2><div class="card"><div class="row"><div><span class="mut">Anggaran rugi hari ini ('+P.loss+'%)</span><br><b>'+f2(D.lim)+' USC</b></div><div><span class="mut">Terpakai / sisa</span><br><b class="r">'+f2(used)+'</b> / <b>'+f2(D.rem)+' USC</b></div></div><div class="row" style="margin-top:8px"><div><span class="mut">Per trade (anggaran / '+P.maxT+' trade)</span><br><b>'+f2(D.perFix)+' USC</b></div><div><span class="mut">Batas efektif trade berikutnya</span><br><b class="'+(eff<D.perFix?"y":"g")+'">'+f2(eff)+' USC</b></div></div>'+
+ '<div class="row" style="margin-top:10px"><div><label>Pair</label><select data-c="pair">'+Object.keys(MUL).map(function(k){return'<option'+(k===(CL.pair||"XAUUSDc")?" selected":"")+'>'+k+'</option>'}).join("")+'</select></div><div><label>Arah</label><select data-c="dir"><option>Buy</option><option'+(CL.dir==="Sell"?" selected":"")+'>Sell</option></select></div></div><div class="row"><div><label>Harga entry</label><input data-c="entry" type="number" step="any" inputmode="decimal" value="'+esc(CL.entry||"")+'"></div><div><label>Stop loss (harga)</label><input data-c="sl" type="number" step="any" inputmode="decimal" value="'+esc(CL.sl||"")+'"></div></div><div id="lres" class="msg" style="margin-top:10px">Isi entry dan stop loss untuk menghitung lot.</div>'+(D.bad?'<div class="hint r">'+D.bad+' trade melewati batas rugi per trade (lihat tanda di Jurnal).</div>':'')+'</div>'}
+function lotcalc(){var o={};document.querySelectorAll("[data-c]").forEach(function(e){o[e.dataset.c]=e.value});CL=o;var el=$("#lres");if(!el||!DB)return;var D=derive(),eff=Math.min(D.perFix,D.rem),m=MUL[o.pair],en=+o.entry,sl=+o.sl,U=DB.unit;
+ if(!m||!en||!sl||en===sl){el.className="msg";el.textContent="Isi entry dan stop loss untuk menghitung lot.";return}
+ if(o.dir==="Sell"?sl<en:sl>en){el.className="msg bad";el.textContent="Stop loss harus di "+(o.dir==="Sell"?"atas":"bawah")+" harga entry untuk "+o.dir+".";return}
+ if(eff<=0){el.className="msg bad";el.textContent="Anggaran rugi hari ini habis. Berhenti trading.";return}
+ var dist=Math.abs(en-sl),pl=m[0]*dist/(m[1]?sl:1),lot=Math.floor(eff/pl*100+1e-9)/100;
+ if(lot<0.01){el.className="msg bad";el.textContent="Lot minimum 0,01 sudah berisiko "+f2(pl*0.01)+" "+U+", di atas batas "+f2(eff)+" "+U+". Perkecil jarak SL ("+f2(dist)+") atau lewati trade ini.";return}
+ el.className="msg ok";el.textContent="Jarak SL "+f2(dist)+" | Lot maksimal "+lot.toFixed(2)+" (risiko "+f2(lot*pl)+" "+U+", batas "+f2(eff)+" "+U+") | Jika semua "+D.P.maxT+" trade memakai SL ini, total lot "+(lot*D.P.maxT).toFixed(2)}
+function row(t,act){return'<div class="t"'+(act?' data-act="'+act+'" data-id="'+esc(t.id)+'"':' style="cursor:default"')+'><div><b>'+esc(t.pair)+' '+esc(t.dir)+'</b><span class="pill">'+esc(t.st)+'</span><div class="mut">'+esc(t.d)+' | lot '+esc(t.lot)+' | '+esc(t.entry)+' &rarr; '+(t.exit?esc(t.exit):"-")+(t.sl?' | SL '+esc(t.sl):'')+(t.tp?' | TP '+esc(t.tp):'')+(t.rk!=null?' | risiko '+f2(t.rk)+' USC'+(t.rk>t.lm*1.001?' &#9888; di atas batas '+f2(t.lm):''):'')+'</div>'+(t.note?'<div class="mut">'+esc(t.note)+'</div>':'')+'</div><b class="'+cl(t.pl)+'">'+(t.st==="Terbuka"?"-":f2(t.pl))+'</b></div>'}
+function cal(){var D=derive();if(!CM)CM=today().slice(0,7);var cy=+CM.slice(0,4),cm=+CM.slice(5,7),dim=new Date(cy,cm,0).getDate(),off=(new Date(cy,cm-1,1).getDay()+6)%7,days={};
+ D.tr.forEach(function(x){if(x.d.slice(0,7)===CM&&(x.st==="Win"||x.st==="Loss"||x.st==="BE")){var q=days[x.d]=days[x.d]||{pl:0,n:0,w:0,l:0,a:[]};q.pl+=x.pl;q.n++;q.a.push(x);if(x.st==="Win")q.w++;else if(x.st==="Loss")q.l++}});
+ var mx=Math.max.apply(0,Object.keys(days).map(function(k){return Math.abs(days[k].pl)}).concat(.01)),M=mstats()[CM]||{net:0,gp:0,gl:0,n:0,w:0,l:0,dd:0},td=today(),wk={},cells="",i;
+ for(i=0;i<off;i++)cells+='<div class="dc e"></div>';
+ for(i=1;i<=dim;i++){var k=CM+"-"+p2(i),q=days[k],w=((off+i-1)/7)|0,st="";
+  if(q){wk[w]=wk[w]||{pl:0,n:0};wk[w].pl+=q.pl;wk[w].n+=q.n;st=' style="background:rgba('+(q.pl>=0?"0,166,80":"214,40,40")+','+(.14+.5*Math.min(Math.abs(q.pl)/mx,1)).toFixed(2)+')"'}
+  cells+='<div class="dc'+(k===td?" td":"")+(k===CD?" sel":"")+'"'+st+' data-act="calday" data-d="'+k+'"><span class="dn">'+i+'</span>'+(q?'<b class="dp '+cl(q.pl)+'">'+(q.pl>0?"+":"")+f2(q.pl)+'</b><span class="dt">'+q.n+' trade &middot; '+q.w+'W '+q.l+'L</span>':'')+'</div>'}
+ var h='<div class="cn"><button class="ic" data-act="calp">&lsaquo;</button><b>'+MN[cm-1]+' '+cy+'</b><button class="ic" data-act="caln">&rsaquo;</button><button class="ic" data-act="calt">Hari ini</button></div>';
+ h+='<div class="grid" style="margin-bottom:12px"><div class="k"><b class="'+cl(M.net)+'">'+f2(M.net)+'</b><span>Net P/L (USC)</span></div><div class="k"><b class="g">'+f2(M.gp)+'</b><span>Total profit</span></div><div class="k"><b class="r">'+f2(M.gl)+'</b><span>Total loss</span></div><div class="k"><b>'+(M.w+M.l?f2(M.w/(M.w+M.l)*100):"0,00")+'%</b><span>Win rate ('+M.w+'W/'+M.l+'L)</span></div><div class="k"><b>'+(M.gl?f2(M.gp/-M.gl):"-")+'</b><span>Profit factor</span></div><div class="k"><b class="r">'+f2((M.dd||0)*100)+'%</b><span>Drawdown bulan</span></div></div>';
+ h+='<div class="card"><div class="cw">'+["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(function(x){return'<span>'+x+'</span>'}).join("")+'</div><div class="cg">'+cells+'</div></div>';
+ var wks=Object.keys(wk).sort();
+ if(wks.length)h+='<div class="card"><div class="mut" style="margin-bottom:8px">Total mingguan</div><div class="wk">'+wks.map(function(x){return'<span>Mgg '+(+x+1)+': <b class="'+cl(wk[x].pl)+'">'+(wk[x].pl>0?"+":"")+f2(wk[x].pl)+'</b> ('+wk[x].n+')</span>'}).join("")+'</div></div>';
+ var q2=CD&&days[CD];
+ return h+'<h2>Detail '+(CD?esc(CD):"hari")+'</h2><div class="card">'+(q2?q2.a.map(function(t){return row(t,"")}).join("")+'<div class="t" style="cursor:default"><b>Total hari</b><b class="'+cl(q2.pl)+'">'+f2(q2.pl)+' ('+q2.n+' trade)</b></div>':'<div class="mut">'+(CD?"Tidak ada trade pada tanggal ini.":"Ketuk sebuah tanggal untuk melihat trade dan totalnya.")+'</div>')+'</div>'}
+function form(){var f=function(k,l,ty,ex){return'<label>'+l+'</label><input data-f="'+k+'" type="'+(ty||"number")+'" '+(ex||'step="any" inputmode="decimal"')+'>'};
+ return'<div class="card fcard"><b>Tambah trade manual</b><div class="row"><div><label>Tanggal</label><input data-f="d" type="date" value="'+today()+'"></div><div><label>Pair</label><input data-f="pair" list="prs" value="XAUUSDc"><datalist id="prs">'+Object.keys(MUL).map(function(k){return'<option>'+k+'</option>'}).join("")+'</datalist></div></div>'+
+ '<div class="row"><div><label>Arah</label><select data-f="dir"><option>Buy</option><option>Sell</option></select></div><div>'+f("lot","Lot")+'</div></div><div class="row"><div>'+f("entry","Harga entry")+'</div><div>'+f("exit","Harga exit")+'</div></div><div class="row"><div>'+f("sl","Stop loss (opsional)")+'</div><div>'+f("tp","Take profit (opsional)")+'</div></div>'+f("net","Net P/L USC (kosong = dihitung otomatis)")+f("note","Catatan","text",'maxlength="200"')+
+ '<div id="hint" class="hint"></div><button class="btn" data-act="fsave">Simpan ke Google Sheets</button><button class="btn s" data-act="fcancel">Batal</button></div>'}
+function log(){if(FM)return form();var D=derive(),rows=D.tr.slice().reverse().map(function(t){return row(t,String(t.id).charAt(0)==="M"?"manual":"")}).join("");
+ return'<button class="btn" data-act="fnew">+ Tambah trade manual</button><h2>Riwayat ('+D.tr.length+')</h2><div class="card">'+(rows||'<div class="mut">Belum ada data. Trade dari MT5 muncul otomatis lewat EA.</div>')+'</div><div class="mut">Trade MT5 hanya bisa diubah di Google Sheets. Trade manual (awalan M) bisa dihapus di sini.</div>'}
+function mon(){var M=mstats(),ks=Object.keys(M).sort().reverse(),h='<h2>Rekap bulanan</h2>';if(!ks.length)return h+'<div class="card mut">Belum ada trade selesai.</div>';
+ h+='<div class="card"><div class="mut">Net P/L per bulan (lama ke baru)</div>'+bars(ks.slice().reverse().map(function(k){return M[k].net}))+'</div>';
+ return h+'<div class="cols">'+ks.map(function(k){var m=M[k];return'<div class="card"><div class="t" style="border:0;padding:0;cursor:default"><b>'+esc(k)+'</b><b class="'+cl(m.net)+'">'+f2(m.net)+' USC</b></div><div class="grid" style="margin-top:8px"><div class="k"><b class="g">'+f2(m.gp)+'</b><span>Total profit</span></div><div class="k"><b class="r">'+f2(m.gl)+'</b><span>Total loss</span></div><div class="k"><b>'+(m.sa?f2((m.se-m.sa)/m.sa*100):"0,00")+'%</b><span>Return</span></div><div class="k"><b class="r">'+f2(m.dd*100)+'%</b><span>Drawdown</span></div><div class="k"><b>'+(m.w+m.l?f2(m.w/(m.w+m.l)*100):"0,00")+'%</b><span>Win rate '+m.w+'W/'+m.l+'L</span></div><div class="k"><b>'+(m.gl?f2(m.gp/-m.gl):"-")+'</b><span>Profit factor</span></div></div><div class="mut" style="margin-top:8px">Saldo '+f2(m.sa)+' &rarr; '+f2(m.se)+' | '+m.n+' trade | terbaik '+f2(m.bt)+' | terburuk '+f2(m.wt)+'</div></div>'}).join("")+'</div>'}
+function atur(){var P=pf(),f=function(k,l){return'<label>'+l+'</label><input data-p="'+k+'" type="number" step="any" inputmode="decimal" value="'+P[k]+'">'};
+ return'<h2>Target &amp; batas</h2><div class="card fcard">'+f("tgt","Target profit harian (% saldo awal hari)")+f("loss","Batas rugi harian (% saldo awal hari)")+f("maxT","Maksimal trade (OP) per hari")+f("off","Selisih jam server dari UTC (Exness = 0)")+'<button class="btn" data-act="psave">Simpan</button><div class="hint">Modal awal ('+f2(DB.modal)+' '+esc(DB.unit)+') dan satuan diubah di sheet <b>Pengaturan</b> (B3, B4).</div></div>'+
+ recon()+'<h2>Data</h2><div class="card fcard"><button class="btn s" data-act="reload">Muat ulang dari Google Sheets</button><button class="btn d" data-act="logout">Keluar (hapus kode akses di perangkat ini)</button></div>'}
+function plan(D){var P=D.P,n=Math.max(1,P.maxT),lim=D.lim,per=lim/n,rem=Math.max(lim+Math.min(D.tp,0),0),left=Math.max(n-D.tc,0),pn=left?rem/left:0;
+ return'<h2>Rencana harian (tanggal server '+today()+')</h2><div class="card"><div class="grid"><div class="k"><b>'+f2(lim)+'</b><span>Batas rugi harian (USC)</span></div><div class="k"><b>'+n+'</b><span>Maks. trade (OP)</span></div><div class="k"><b class="r">'+f2(per)+'</b><span>Batas rugi per trade</span></div><div class="k"><b class="g">'+f2(D.tgt)+'</b><span>Target profit harian</span></div><div class="k"><b class="g">'+f2(D.tgt/n)+'</b><span>Target rata-rata per trade</span></div><div class="k"><b>'+left+'</b><span>Sisa OP hari ini</span></div></div>'+
+ '<div class="mut" style="margin-top:8px">Sisa anggaran rugi hari ini: <b>'+f2(rem)+' USC</b>'+(left?' &rarr; maksimal <b>'+f2(pn)+' USC</b> per trade untuk '+left+' OP tersisa.':'. Jatah OP hari ini sudah habis.')+'</div>'+
+ '<label>Hitung lot dari batas per trade</label><div class="row"><div><input id="lp" list="prs" value="XAUUSDc"></div><div><input id="ls" type="number" step="any" inputmode="decimal" placeholder="Jarak SL (harga), mis. 5"></div></div><div class="row"><div><input id="lpx" type="number" step="any" inputmode="decimal" placeholder="Harga (khusus JPY)"></div><div><button class="btn s" style="margin:0" data-act="lotcalc">Hitung lot</button></div></div><div id="lotres" class="msg ok" style="display:none"></div><datalist id="prs">'+Object.keys(MUL).map(function(k){return'<option>'+k+'</option>'}).join("")+'</datalist></div>'}
+function lotCalc(){var D=derive(),P=D.P,n=Math.max(1,P.maxT),left=Math.max(n-D.tc,0),rem=Math.max(D.lim+Math.min(D.tp,0),0),per=left?rem/left:D.lim/n,pair=$("#lp").value.trim(),sl=+$("#ls").value,px=+$("#lpx").value,m=MUL[pair],el=$("#lotres"),u=DB.unit;el.style.display="block";
+ if(!m||!sl){el.className="msg warn";el.textContent="Isi pair yang dikenal dan jarak SL (selisih harga).";return}
+ if(m[1]&&!px){el.className="msg warn";el.textContent="Pair JPY perlu harga saat ini.";return}
+ var unit=sl*m[0]/(m[1]?px:1),lot=Math.floor(per/unit/0.01+1e-9)*0.01;
+ if(lot<0.01){el.className="msg bad";el.textContent="Lot minimum 0,01 berisiko "+f2(unit*0.01)+" "+u+", di atas batas "+f2(per)+" "+u+" per trade. Perkecil SL atau lewati.";return}
+ el.className="msg ok";el.textContent="Lot maksimal "+lot.toFixed(2)+" (risiko "+f2(unit*lot)+" "+u+" dari batas "+f2(per)+"). Total lot untuk "+Math.max(left,1)+" OP: "+(lot*Math.max(left,1)).toFixed(2)+"."}
+function recon(){var D=derive();return'<h2>Rekonsiliasi dengan Google Sheets</h2><div class="card fcard"><div class="t" style="cursor:default"><span>Total P/L trade tertutup (Closed)</span><b class="'+cl(D.pl)+'">'+f2(D.pl)+' USC</b></div><div class="t" style="cursor:default"><span>Net trade parsial (belum dihitung, sama seperti Sheet)</span><b>'+f2(D.par)+' USC</b></div><div class="t" style="cursor:default"><span>Posisi masih Open</span><b>'+D.nopen+'</b></div><div class="t" style="cursor:default"><span>Tanggal server hari ini</span><b>'+today()+'</b></div><div class="hint">Angka di sini dihitung sama dengan Dashboard dan Rekap di Sheet: Net = Profit + Swap + Komisi per trade tertutup, dikelompokkan menurut tanggal tutup (waktu server). Profit di MT5 tanpa swap dan komisi bisa tampak berbeda.</div></div>'}
+function accbar(){if(!DB||DB.accounts.length<2)return"";return'<select id="accsel">'+DB.accounts.map(function(a){return'<option value="'+esc(a.id)+'"'+(a.id===DB.acc?" selected":"")+'>'+esc(a.name)+'</option>'}).join("")+'</select>'}
+function render(){var el=$("#app");$("#accbar").innerHTML=accbar();
+ if(!TK||!API){el.innerHTML='<div class="card lg"><b>Hubungkan ke Google Sheets</b><div class="hint">URL Web App Apps Script (berakhiran /exec) dan kode akses (TOKEN).</div><label>URL Web App</label><input id="ap" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="'+esc(API)+'"><label>Kode akses</label><input id="tk" type="password" placeholder="Kode akses"><button class="btn" data-act="login">Masuk</button><div class="hint r">'+esc(MSG)+'</div></div>';return}
+ if(LOAD||!DB){el.innerHTML='<div class="card mut">Memuat data dari Google Sheets...'+(MSG?'<div class="r">'+esc(MSG)+'</div>':'')+'</div>';return}
+ var h=tab==="home"?home():tab==="log"?log():tab==="mon"?mon():tab==="cal"?cal():atur();
+ el.innerHTML=h.replace(/\bUSC\b/g,DB.unit)+(MSG?'<div class="msg warn">'+esc(MSG)+'</div>':"");
+ document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)});if(FM)hint();if(tab==="home")lotcalc()}
+function load(){LOAD=true;MSG="";render();run("getData",[TK,ACC]).then(function(d){DB=d;ACC=d.acc;LOAD=false;render()}).catch(function(e){LOAD=false;var m=String(e&&e.message||e);if(/akses/i.test(m)){TK="";ls("jtk","")}if(/fetch|network|json/i.test(m))m="Tidak bisa menghubungi Apps Script. Cek URL /exec, internet, dan akses deployment (Anyone).";MSG=m;DB=DB;render()})}
+function rd(){var o={};document.querySelectorAll("[data-f]").forEach(function(e){o[e.dataset.f]=e.value});return o}
+function auto(o){var m=MUL[o.pair];if(!m||!o.lot||!o.entry||!o.exit)return null;var sg=o.dir==="Buy"?1:-1;return sg*(o.exit-o.entry)*o.lot*m[0]/(m[1]?o.exit:1)}
+function hint(){var el=$("#hint");if(!el)return;var o=rd(),a=auto({pair:o.pair,dir:o.dir,lot:+o.lot,entry:+o.entry,exit:+o.exit});el.textContent=o.net!==""?"Memakai Net P/L yang kamu isi.":a!=null?"Perkiraan Net P/L otomatis: "+f2(a)+" "+DB.unit:"Isi lot, entry, exit (pair dikenal) atau isi Net P/L manual."}
+document.addEventListener("input",function(e){if(e.target.closest("[data-f]"))hint();if(e.target.closest("[data-c]"))lotcalc()});
+document.addEventListener("change",function(e){var t=e.target;if(t.id==="accsel"){ACC=t.value;ls("jacc",ACC);CD=null;load()}});
+document.addEventListener("click",function(e){var n=e.target.closest("[data-tab],[data-act]");if(!n)return;
+ if(n.dataset.tab){tab=n.dataset.tab;FM=false;ARM="";render();return}
+ var a=n.dataset.act;
+ if(a==="lotcalc"){lotCalc()}else if(a==="login"){TK=$("#tk").value.trim();API=$("#ap").value.trim();if(!TK||!API)return;ls("jtk",TK);ls("japi",API);load()}
+ else if(a==="logout"){TK="";API="";DB=null;ls("jtk","");ls("japi","");render()}
+ else if(a==="reload"){load()}
+ else if(a==="calp"){var y=+CM.slice(0,4),m=+CM.slice(5,7)-1;CM=m<1?(y-1)+"-12":y+"-"+p2(m);CD=null;render()}
+ else if(a==="caln"){var y2=+CM.slice(0,4),m2=+CM.slice(5,7)+1;CM=m2>12?(y2+1)+"-01":y2+"-"+p2(m2);CD=null;render()}
+ else if(a==="calt"){CM=today().slice(0,7);CD=today();render()}
+ else if(a==="calday"){CD=n.dataset.d;render()}
+ else if(a==="fnew"){FM=true;MSG="";render()}
+ else if(a==="fcancel"){FM=false;render()}
+ else if(a==="fsave"){var o=rd(),au=auto({pair:o.pair,dir:o.dir,lot:+o.lot,entry:+o.entry,exit:+o.exit});if(!o.d||!o.pair||!+o.lot){$("#hint").textContent="Isi tanggal, pair, dan lot.";return}
+  var net=o.net!==""?+o.net:au;if(net==null||isNaN(net)){$("#hint").textContent="Isi Net P/L, atau lengkapi entry dan exit.";return}
+  o.net=net;$("#hint").textContent="Menyimpan...";run("tambahManual",[TK,ACC,o]).then(function(){FM=false;load()}).catch(function(er){$("#hint").textContent="Gagal: "+(er&&er.message||er)})}
+ else if(a==="manual"){if(ARM!==n.dataset.id){ARM=n.dataset.id;MSG="Ketuk trade manual ini sekali lagi untuk menghapus.";render()}else{ARM="";MSG="";run("hapusManual",[TK,ACC,n.dataset.id]).then(load).catch(function(er){MSG=String(er&&er.message||er);render()})}}
+ else if(a==="psave"){var p={};document.querySelectorAll("[data-p]").forEach(function(i){p[i.dataset.p]=+i.value||0});run("simpanPref",[TK,ACC,p]).then(function(){DB.set=Object.assign({},DB.set,p);MSG="Tersimpan.";render()}).catch(function(er){MSG=String(er&&er.message||er);render()})}});
+function setTh(t){TH=t;var r=document.documentElement;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);ls("jtheme",t);$("#thm").textContent=t==="dark"?"Gelap":t==="light"?"Terang":"Otomatis"}
+$("#thm").onclick=function(){setTh(TH==="auto"?"dark":TH==="dark"?"light":"auto")};
+TH=ls("jtheme")||"auto";setTh(TH);TK=ls("jtk");API=ls("japi");ACC=ls("jacc");
+if(TK&&API)load();else{LOAD=false;render()}
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script></body></html>
